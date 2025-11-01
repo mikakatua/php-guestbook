@@ -1,0 +1,104 @@
+:root {
+  --bg-1: #667eea;
+  --bg-2: #764ba2;
+  --accent: #6c5ce7;
+  --muted: #888ea8;
+  --card-bg: rgba(255,255,255,0.98);
+  --glass: rgba(255,255,255,0.06);
+  --radius: 12px;
+  --max-width: 940px;
+}
+
+* { box-sizing: border-box; }
+
+html,body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(255,255,255,0.04), transparent), linear-gradient(135deg,var(--bg-1),var(--bg-2));
+  -webkit-font-smoothing:antialiased;
+  color: #222;
+  min-height: 100vh;
+  padding: 32px 20px;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  display: block;
+}
+
+.header { text-align: center; color: white; margin-bottom: 36px; }
+.header h1 { font-size: 2.6rem; margin-bottom: 6px; letter-spacing: -0.02em; text-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+.header p { color: rgba(255,255,255,0.9); font-size: 1.05rem; margin-top: 6px; }
+
+.card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(15,23,42,0.25);
+  padding: 28px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(10,10,10,0.03);
+  transform-origin: center;
+  animation: slideUp 420ms cubic-bezier(.2,.9,.3,1);
+}
+
+.form-group { margin-bottom: 18px; }
+label { display:block; margin-bottom:8px; font-weight:600; color:#333; font-size:0.95rem; }
+
+input[type="text"], input[type="email"], textarea {
+  width:100%;
+  padding:12px 14px;
+  border-radius:8px;
+  border:1px solid rgba(15,23,42,0.08);
+  background: #fff;
+  transition: box-shadow .18s ease, transform .12s ease, border-color .18s ease;
+  font-size:1rem;
+}
+
+input:focus, textarea:focus { outline: none; border-color: rgba(108,92,231,0.9); box-shadow: 0 8px 30px rgba(108,92,231,0.08); transform: translateY(-1px); }
+textarea { min-height:110px; resize:vertical; }
+
+.button-group { display:flex; gap:12px; margin-top:10px; }
+button { cursor:pointer; border:0; padding:12px 20px; border-radius:10px; font-weight:700; }
+button[type="submit"] { background: linear-gradient(90deg,var(--accent), #5a4bd6); color:#fff; box-shadow: 0 8px 20px rgba(93,75,222,0.18); transition: transform .18s ease, box-shadow .18s ease; flex:1; }
+button[type="submit"]:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(93,75,222,0.22); }
+button[type="reset"] { background:#f3f4f6; color:#444; }
+
+.entries-section { margin-top:40px; }
+.entries-header { color:white; text-align:center; margin-bottom:20px; font-size:1.6rem; }
+
+.entry {
+  background: linear-gradient(180deg,#ffffff,#fbfdff);
+  border-radius: 12px;
+  padding:18px;
+  margin-bottom:12px;
+  box-shadow: 0 6px 20px rgba(12,18,31,0.06);
+  border-left: 4px solid rgba(108,92,231,0.18);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.entry:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(12,18,31,0.12); }
+
+.entry-header { display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; }
+.entry-name { color: var(--bg-1); font-weight:800; font-size:1.05rem; }
+.entry-id { background:#f1f5f9; padding:4px 10px; border-radius:999px; color:var(--muted); font-size:0.85rem; }
+.entry-email { color:var(--muted); font-size:0.95rem; margin-bottom:12px; }
+.entry-comment { color:#2b2b2b; line-height:1.6; padding:12px; background:#f8fafc; border-radius:8px; }
+.entry-date { color:#9aa0b0; font-size:0.9rem; text-align:right; margin-top:10px; }
+
+.no-entries { text-align:center; color: rgba(255,255,255,0.95); padding:28px; border-radius:12px; background: rgba(255,255,255,0.06); }
+
+/* toast */
+.toast { position: fixed; top: 18px; right: 18px; z-index: 9999; pointer-events: none; }
+.toast .message { min-width: 220px; max-width: 360px; background: #0b1220; color: #fff; padding: 12px 16px; border-radius: 10px; box-shadow: 0 10px 30px rgba(8,12,20,0.4); opacity: 0; transform: translateY(-8px) scale(.98); transition: opacity .28s ease, transform .28s ease; pointer-events: auto; }
+.toast .message.show { opacity: 1; transform: translateY(0) scale(1); }
+.toast .message.success { background: linear-gradient(90deg,var(--accent), #5a4bd6); }
+
+@keyframes slideUp { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: translateY(0); } }
+
+@media (max-width: 640px) {
+  .header h1 { font-size: 1.6rem; }
+  .container { padding: 0 12px; }
+  .button-group { flex-direction: column; }
+}
